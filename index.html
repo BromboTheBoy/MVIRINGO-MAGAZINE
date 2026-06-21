@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MVIRINGO — A Home for African Voices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Work+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#F2EFE6;
+    --paper:#161029;
+    --paper-2:#1E1638;
+    --red:#E2574C;
+    --green:#3FA383;
+    --gold:#F0AC4C;
+    --indigo:#8C9EFF;
+    --line: rgba(242,239,230,0.14);
+    --display: 'Fraunces', serif;
+    --body: 'Work Sans', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--gold); color:var(--paper); }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* texture */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:9999; opacity:0.035; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:500;
+    background:rgba(22,16,41,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 0;
+  }
+  .logo{
+    font-family:var(--display); font-weight:700; font-size:1.5rem; letter-spacing:0.01em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{
+    width:14px; height:14px; border-radius:50%;
+    background:conic-gradient(from 0deg, var(--red), var(--gold), var(--green), var(--indigo), var(--red));
+  }
+  nav.links{ display:flex; gap:34px; align-items:center; }
+  nav.links a{
+    font-family:var(--mono); font-size:0.74rem; letter-spacing:0.06em; text-transform:uppercase;
+    position:relative; padding-bottom:4px;
+  }
+  nav.links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1.5px; background:var(--red);
+    transition:width 0.25s ease;
+  }
+  nav.links a:hover::after{ width:100%; }
+  .nav-cta{
+    font-family:var(--mono); font-size:0.74rem; letter-spacing:0.04em; text-transform:uppercase;
+    background:var(--gold); color:var(--paper); padding:11px 20px; border-radius:100px;
+    border:1px solid var(--gold);
+    transition:all 0.2s ease;
+  }
+  .nav-cta:hover{ background:transparent; color:var(--gold); }
+  .burger{ display:none; background:none; border:none; cursor:pointer; }
+  @media (max-width:880px){
+    nav.links{ display:none; }
+    .burger{ display:block; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:90px 0 70px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:50px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; gap:60px; } }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:26px; height:1px; background:var(--gold); display:inline-block; }
+
+  h1.hero-title{
+    font-family:var(--display); font-weight:600; font-size:clamp(2.6rem, 5.5vw, 4.4rem);
+    line-height:0.98; letter-spacing:-0.01em; margin-bottom:26px;
+  }
+  h1.hero-title em{ font-style:italic; font-weight:500; color:var(--gold); }
+
+  .hero-sub{
+    font-size:1.13rem; color:rgba(242,239,230,0.78); max-width:480px; margin-bottom:34px; line-height:1.6;
+  }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+
+  .btn-primary{
+    font-family:var(--mono); font-size:0.8rem; letter-spacing:0.04em; text-transform:uppercase;
+    background:var(--gold); color:var(--paper); padding:15px 28px; border-radius:100px; border:1px solid var(--gold);
+    cursor:pointer; transition:all 0.2s ease; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary:hover{ background:#d6932f; border-color:#d6932f; transform:translateY(-1px); }
+  .btn-ghost{
+    font-family:var(--mono); font-size:0.8rem; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--ink); padding:15px 8px; border-bottom:1.5px solid var(--ink);
+  }
+
+  /* seal */
+  .seal-stage{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    aspect-ratio:1; max-width:480px; margin:0 auto;
+  }
+  .seal-stage svg{ width:100%; height:100%; cursor:grab; user-select:none; }
+  .seal-stage svg:active{ cursor:grabbing; }
+  #seal-rotor{ transform-origin:250px 250px; transition:transform 0.6s cubic-bezier(.2,.8,.2,1); }
+  .seal-hint{
+    position:absolute; bottom:-24px; left:50%; transform:translateX(-50%);
+    font-family:var(--mono); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:rgba(242,239,230,0.45); white-space:nowrap;
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    background:var(--gold); color:var(--paper); padding:14px 0; overflow:hidden; border-top:1px solid var(--gold); border-bottom:1px solid var(--gold);
+  }
+  .marquee-track{ display:flex; gap:48px; white-space:nowrap; animation:scroll 28s linear infinite; width:max-content; }
+  .marquee span{
+    font-family:var(--mono); font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase; display:flex; align-items:center; gap:48px;
+  }
+  .marquee span::after{ content:'◆'; color:var(--gold); font-size:0.6rem; }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ---------- SECTION HEADER PATTERN ---------- */
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+    margin-bottom:48px; flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-family:var(--display); font-weight:600; font-size:clamp(2rem,4vw,2.8rem); letter-spacing:-0.01em;
+  }
+  .section-head p{ max-width:380px; color:rgba(242,239,230,0.65); font-size:0.97rem; }
+  section{ padding:96px 0; }
+
+  /* ---------- THE WHEEL (sections) ---------- */
+  .wheel-section{ background:var(--paper-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .wheel-layout{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media (max-width:760px){ .wheel-layout{ grid-template-columns:1fr; } }
+  .wheel-card{
+    background:var(--paper); padding:46px 42px; position:relative; min-height:300px;
+    display:flex; flex-direction:column; justify-content:flex-start;
+    transition:background 0.3s ease;
+  }
+  .wheel-card:hover{ background:var(--paper-2); }
+  .wc-top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .wc-mark{
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    padding:5px 12px; border-radius:100px; border:1px solid currentColor;
+  }
+  .wc-icon{ width:38px; height:38px; opacity:0.9; }
+  .wheel-card h3{
+    font-family:var(--display); font-size:1.85rem; font-weight:600; margin:26px 0 6px; letter-spacing:-0.01em;
+  }
+  .wc-translit{ font-style:italic; font-family:var(--display); font-size:1rem; opacity:0.6; margin-bottom:14px; }
+  .wheel-card p.wc-desc{ color:rgba(242,239,230,0.72); font-size:0.97rem; max-width:380px; }
+  .wc-tag1{ color:var(--red); } .wc-tag2{ color:var(--green); } .wc-tag3{ color:var(--gold); } .wc-tag4{ color:var(--indigo); }
+
+  /* ---------- ISSUE / FEATURE SHOWCASE ---------- */
+  .issue-grid{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px; align-items:center;
+  }
+  @media (max-width:880px){ .issue-grid{ grid-template-columns:1fr; gap:40px; } }
+  .issue-cover{
+    aspect-ratio:3/4; border-radius:4px; position:relative; overflow:hidden;
+    background:linear-gradient(155deg, var(--red) 0%, #9c352f 55%, var(--paper-2) 100%);
+    box-shadow:14px 18px 0 var(--gold), 14px 18px 0 1px var(--paper-2);
+    display:flex; flex-direction:column; justify-content:space-between; padding:34px;
+  }
+  .issue-cover .ic-top{ font-family:var(--mono); color:rgba(242,239,230,0.85); font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; display:flex; justify-content:space-between; }
+  .issue-cover .ic-title{ font-family:var(--display); color:var(--ink); font-weight:700; font-size:2.6rem; line-height:1; }
+  .issue-cover .ic-sub{ font-family:var(--mono); color:rgba(242,239,230,0.7); font-size:0.78rem; letter-spacing:0.06em; }
+  .issue-cover .ic-circle{
+    position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%;
+    border:1px solid rgba(242,239,230,0.18);
+  }
+  .issue-cover .ic-circle2{ position:absolute; right:-10px; top:-10px; width:120px; height:120px; border-radius:50%; border:1px solid rgba(242,239,230,0.14); }
+
+  .feature-list{ display:flex; flex-direction:column; gap:0; }
+  .feature-item{
+    display:grid; grid-template-columns:64px 1fr; gap:20px; padding:26px 0; border-bottom:1px solid var(--line);
+  }
+  .feature-item:first-child{ padding-top:0; }
+  .fi-sec{ font-family:var(--mono); font-size:0.7rem; letter-spacing:0.05em; text-transform:uppercase; color:rgba(242,239,230,0.45); padding-top:4px; }
+  .feature-item h4{ font-family:var(--display); font-weight:600; font-size:1.3rem; margin-bottom:6px; }
+  .feature-item p{ color:rgba(242,239,230,0.66); font-size:0.93rem; }
+
+  /* ---------- PRICING / SUBSCRIBE ---------- */
+  .sub-section{ background:var(--paper-2); color:var(--ink); }
+  .sub-section .section-head h2{ color:var(--ink); }
+  .sub-section .section-head p{ color:rgba(242,239,230,0.6); }
+
+  .plans{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  @media (max-width:880px){ .plans{ grid-template-columns:1fr; } }
+  .plan{
+    border:1px solid rgba(242,239,230,0.18); border-radius:6px; padding:38px 30px;
+    display:flex; flex-direction:column; gap:22px; position:relative;
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .plan:hover{ border-color:rgba(242,239,230,0.4); transform:translateY(-3px); }
+  .plan.featured{ border-color:var(--gold); background:rgba(232,163,61,0.06); }
+  .plan-badge{
+    position:absolute; top:-13px; left:30px; background:var(--gold); color:var(--paper);
+    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase;
+    padding:5px 12px; border-radius:100px;
+  }
+  .plan h3{ font-family:var(--display); font-size:1.5rem; font-weight:600; }
+  .plan .price{ font-family:var(--display); font-size:2.6rem; font-weight:700; }
+  .plan .price span{ font-family:var(--body); font-size:0.95rem; font-weight:400; color:rgba(242,239,230,0.55); }
+  .plan ul{ list-style:none; display:flex; flex-direction:column; gap:11px; font-size:0.92rem; color:rgba(242,239,230,0.8); }
+  .plan ul li{ display:flex; gap:10px; align-items:flex-start; }
+  .plan ul li::before{ content:'—'; color:var(--gold); flex-shrink:0; }
+  .plan-btn{
+    margin-top:auto; text-align:center; font-family:var(--mono); font-size:0.78rem; letter-spacing:0.04em; text-transform:uppercase;
+    padding:14px; border-radius:100px; cursor:pointer; border:1px solid var(--ink); background:transparent; color:var(--ink);
+    transition:all 0.2s ease;
+  }
+  .plan.featured .plan-btn{ background:var(--gold); border-color:var(--gold); color:var(--paper); font-weight:600; }
+  .plan-btn:hover{ background:var(--ink); color:var(--paper); }
+  .plan.featured .plan-btn:hover{ background:#d6932f; border-color:#d6932f; color:var(--paper); }
+
+  /* ---------- SUBSCRIBE FORM MODAL ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(22,16,41,0.6); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; z-index:1000; padding:20px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal{
+    background:var(--ink); color:var(--paper); border-radius:8px; max-width:440px; width:100%; padding:42px 36px;
+    position:relative; max-height:90vh; overflow-y:auto;
+  }
+  .modal h3{ font-family:var(--display); font-size:1.7rem; font-weight:600; margin-bottom:8px; color:var(--paper); }
+  .modal-close{
+    position:absolute; top:18px; right:18px; background:none; border:none; cursor:pointer; font-size:1.4rem; color:var(--paper); line-height:1;
+  }
+  .modal .plan-tag{ font-family:var(--mono); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--red); margin-bottom:10px; display:block; }
+  .modal p.modal-sub{ color:rgba(22,16,41,0.65); font-size:0.93rem; margin-bottom:26px; }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-family:var(--mono); font-size:0.72rem; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:8px; color:rgba(22,16,41,0.6); }
+  .field input{
+    width:100%; padding:13px 14px; border:1px solid rgba(22,16,41,0.18); border-radius:4px; background:#fff;
+    font-family:var(--body); font-size:0.95rem; color:var(--paper);
+  }
+  .field input:focus{ outline:2px solid var(--red); outline-offset:1px; border-color:transparent; }
+  .modal-submit{
+    width:100%; padding:15px; border-radius:100px; border:1px solid var(--paper-2); background:var(--paper-2); color:var(--ink);
+    font-family:var(--mono); font-size:0.82rem; letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; margin-top:6px;
+    transition:all 0.2s ease;
+  }
+  .modal-submit:hover{ background:var(--red); border-color:var(--red); }
+  .modal-submit:disabled{ opacity:0.6; cursor:default; }
+  .modal-note{ font-size:0.78rem; color:rgba(22,16,41,0.5); margin-top:14px; text-align:center; }
+  .modal-success{ text-align:center; padding:20px 0; }
+  .modal-success .check{
+    width:64px; height:64px; border-radius:50%; background:var(--green); color:var(--paper);
+    display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin:0 auto 22px;
+  }
+  .modal-success h3{ margin-bottom:10px; }
+  .modal-error{ color:var(--red); font-size:0.85rem; margin-top:-8px; margin-bottom:14px; display:none; }
+
+  /* ---------- COMMUNITY / NUMBERS ---------- */
+  .community{ background:var(--paper); }
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line); border:1px solid var(--line); margin-top:50px; }
+  @media (max-width:760px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+  .stat{ background:var(--paper); padding:34px 28px; }
+  .stat .num{ font-family:var(--display); font-size:2.4rem; font-weight:700; color:var(--red); }
+  .stat .label{ font-family:var(--mono); font-size:0.74rem; letter-spacing:0.05em; text-transform:uppercase; color:rgba(242,239,230,0.6); margin-top:6px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--paper-2); color:var(--ink); padding:70px 0 30px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:40px; margin-bottom:60px; }
+  @media (max-width:760px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+  .footer-logo{ font-family:var(--display); font-size:1.6rem; font-weight:700; margin-bottom:14px; }
+  .footer-grid p{ color:rgba(242,239,230,0.6); font-size:0.92rem; max-width:260px; }
+  .footer-col h5{ font-family:var(--mono); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:rgba(242,239,230,0.5); margin-bottom:16px; }
+  .footer-col a{ display:block; font-size:0.92rem; color:rgba(242,239,230,0.85); margin-bottom:11px; }
+  .footer-col a:hover{ color:var(--gold); }
+  .footer-bottom{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; border-top:1px solid rgba(242,239,230,0.14); padding-top:26px; font-family:var(--mono); font-size:0.74rem; color:rgba(242,239,230,0.5); }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="dot"></span>MVIRINGO</div>
+    <nav class="links">
+      <a href="#sections">Sections</a>
+      <a href="#issue">Latest Issue</a>
+      <a href="#subscribe">Subscribe</a>
+      <a href="#community">Community</a>
+    </nav>
+    <button class="nav-cta" onclick="openModal('Free')">Subscribe</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Nairobi, Kenya · Est. 2019</div>
+      <h1 class="hero-title">A home for<br><em>African voices.</em></h1>
+      <p class="hero-sub">Mviringo is our sphere. Every issue features art, education, innovation, and social trends.<br>Join the conversation.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openModal('Free')">Subscribe free →</button>
+        <a class="btn-ghost" href="#sections">Explore the sections</a>
+      </div>
+    </div>
+    <div class="seal-stage">
+      <svg viewBox="0 0 500 500" id="seal-svg" aria-label="Spin the Mviringo seal">
+        <defs>
+          <path id="seal-circle-path" d="M 250,250 m -190,0 a 190,190 0 1,1 380,0 a 190,190 0 1,1 -380,0" />
+          <path id="seal-text-path" d="M 63.35,147.39 a 213,213 0 1,1 373.31,205.23 a 213,213 0 1,1 -373.31,-205.23" />
+        </defs>
+        <circle cx="250" cy="250" r="240" fill="none" stroke="var(--line)" stroke-width="1"/>
+        <g id="seal-rotor">
+          <circle cx="250" cy="250" r="195" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M 250 70 A 180 180 0 0 1 430 250 L 250 250 Z" fill="var(--red)"/>
+          <path d="M 430 250 A 180 180 0 0 1 250 430 L 250 250 Z" fill="var(--indigo)"/>
+          <path d="M 250 430 A 180 180 0 0 1 70 250 L 250 250 Z" fill="var(--green)"/>
+          <path d="M 70 250 A 180 180 0 0 1 250 70 L 250 250 Z" fill="#7A3FA0"/>
+          <circle cx="250" cy="250" r="180" fill="none" stroke="var(--paper-2)" stroke-width="2"/>
+          <circle cx="250" cy="250" r="70" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text font-family="Fraunces, serif" font-size="22" font-weight="700" fill="var(--gold)" text-anchor="middle">
+            <textPath href="#seal-text-path" startOffset="94%">HEWANI</textPath>
+          </text>
+          <text font-family="Fraunces, serif" font-size="22" font-weight="700" fill="var(--gold)" text-anchor="middle">
+            <textPath href="#seal-text-path" startOffset="19%">SAUTI NAWIRI</textPath>
+          </text>
+          <text font-family="Fraunces, serif" font-size="22" font-weight="700" fill="var(--gold)" text-anchor="middle">
+            <textPath href="#seal-text-path" startOffset="44%">MAUA NI TUNDA</textPath>
+          </text>
+          <text font-family="Fraunces, serif" font-size="22" font-weight="700" fill="var(--gold)" text-anchor="middle">
+            <textPath href="#seal-text-path" startOffset="69%">DARASANI</textPath>
+          </text>
+        </g>
+        <circle cx="250" cy="250" r="68" fill="var(--gold)"/>
+        <text x="250" y="244" font-family="Fraunces, serif" font-size="17" font-weight="700" fill="var(--paper)" text-anchor="middle">MVIRINGO</text>
+        <text x="250" y="262" font-family="Space Mono, monospace" font-size="9" letter-spacing="2" fill="var(--paper)" text-anchor="middle">EST. 2019</text>
+      </svg>
+      <div class="seal-hint">↻ tap the seal to spin</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span><span>Art</span><span>Education</span><span>Freedom</span><span>Community Participation</span><span>Art</span><span>Education</span><span>Freedom</span><span>Community Participation</span></span>
+    <span><span>Art</span><span>Education</span><span>Freedom</span><span>Community Participation</span><span>Art</span><span>Education</span><span>Freedom</span><span>Community Participation</span></span>
+  </div>
+</div>
+
+<!-- THE FOUR SECTIONS -->
+<section class="wheel-section" id="sections">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>One sphere.</h2>
+      <p>Mviringo is organized into spaces you can walk through. Each one with an African voice guiding you.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="wheel-layout">
+
+      <div class="wheel-card reveal">
+        <div class="wc-top">
+          <span class="wc-mark wc-tag1">01 · Articles</span>
+          <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        </div>
+        <div>
+          <h3 class="wc-tag1">Hewani</h3>
+          <div class="wc-translit">"In the airwaves"</div>
+          <p class="wc-desc">The feature section. Long-form essays and reported pieces from contributors across the continent — opinion, reportage, and the conversations carried on the wind before they're written down.</p>
+        </div>
+      </div>
+
+      <div class="wheel-card reveal">
+        <div class="wc-top">
+          <span class="wc-mark wc-tag2">02 · Music &amp; Words</span>
+          <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        </div>
+        <div>
+          <h3 class="wc-tag2">Sauti Nawiri</h3>
+          <div class="wc-translit">"A sweet voice"</div>
+          <p class="wc-desc">Album and music reviews, industry trends, book reviews, short stories and poetry. The section with the most range — because a sweet voice can come from a speaker, a page, or a stage.</p>
+        </div>
+      </div>
+
+      <div class="wheel-card reveal">
+        <div class="wc-top">
+          <span class="wc-mark wc-tag3">03 · Visual Art</span>
+          <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 9h.01M15 9h.01M8 15c1.5 1.3 6.5 1.3 8 0"/></svg>
+        </div>
+        <div>
+          <h3 class="wc-tag3">Maua Ni Tunda</h3>
+          <div class="wc-translit">"The flower is a fruit"</div>
+          <p class="wc-desc">Illustrators, painters, photographers and architects. Stories told in color, line and form.</p>
+        </div>
+      </div>
+
+      <div class="wheel-card reveal">
+        <div class="wc-top">
+          <span class="wc-mark wc-tag4">04 · Learning</span>
+          <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div>
+          <h3 class="wc-tag4">Darasani</h3>
+          <div class="wc-translit">"In class"</div>
+          <p class="wc-desc">Know Your Constitution explainers, plus personal finance, entrepreneurship, gardening and every other kind of learning worth passing on — written so it reads like something you own, not something handed down to you.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LATEST ISSUE -->
+<section id="issue">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>The current issue.</h2>
+      <p>A look inside what's running this month, one piece from each room.</p>
+    </div>
+    <div class="issue-grid">
+      <div class="issue-cover reveal">
+        <div class="ic-circle"></div>
+        <div class="ic-circle2"></div>
+        <div class="ic-top"><span>Issue No. 12</span><span>2026</span></div>
+        <div>
+          <div class="ic-title">FULL<br>CIRCLE</div>
+          <div class="ic-sub" style="margin-top:14px;">Hewani · Sauti Nawiri · Maua Ni Tunda · Darasani</div>
+        </div>
+      </div>
+      <div class="feature-list reveal">
+        <div class="feature-item">
+          <div class="fi-sec">Hewani</div>
+          <div>
+            <h4>What Matatu Art Is Actually Saying</h4>
+            <p>A reported essay on graffiti-style matatu murals as Kenya's most democratic gallery — no entry fee, no curator, just a route number.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="fi-sec">Sauti Nawiri</div>
+          <div>
+            <h4>Album Review: a debut EP from Eastlands</h4>
+            <p>Plus a short story shortlisted from this quarter's open call, and three poems on leaving and returning to Nairobi.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="fi-sec">Maua Ni Tunda</div>
+          <div>
+            <h4>Portrait series: market women of Gikomba</h4>
+            <p>A photo essay shot over six Saturdays, paired with an illustrator's response in ink.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="fi-sec">Darasani</div>
+          <div>
+            <h4>Know Your Constitution: Chapter Four, plainly</h4>
+            <p>The Bill of Rights, explained the way you'd explain it to a younger sibling — no legalese required.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="sub-section" id="subscribe">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Join the circle.</h2>
+      <p>Three ways in. All of them get you the magazine — the difference is how deep you go.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Free</h3>
+        <div class="price">KSh 0<span>/forever</span></div>
+        <ul>
+          <li>Full digital access to Hewani articles</li>
+          <li>Monthly newsletter with new issue alerts</li>
+          <li>Access to the community events calendar</li>
+        </ul>
+        <button class="plan-btn" onclick="openModal('Free')">Subscribe free</button>
+      </div>
+      <div class="plan featured reveal">
+        <div class="plan-badge">Most popular</div>
+        <h3>Member</h3>
+        <div class="price">KSh 500<span>/month</span></div>
+        <ul>
+          <li>Everything in Free</li>
+          <li>Full access to all four sections, every issue</li>
+          <li>Downloadable PDF of each issue</li>
+          <li>Early access, 48 hours before public release</li>
+          <li>Invitations to Mviringo reading circles</li>
+        </ul>
+        <button class="plan-btn" onclick="openModal('Member')">Become a member</button>
+      </div>
+      <div class="plan reveal">
+        <h3>Patron</h3>
+        <div class="price">KSh 1,500<span>/month</span></div>
+        <ul>
+          <li>Everything in Member</li>
+          <li>Your name listed as a supporter in print</li>
+          <li>Quarterly call with the editorial team</li>
+          <li>One free print issue mailed per quarter</li>
+        </ul>
+        <button class="plan-btn" onclick="openModal('Patron')">Become a patron</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community" id="community">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Built by contributors,<br>not a newsroom.</h2>
+      <p>Mviringo runs on open calls. Writers, illustrators, photographers and musicians from anywhere on the continent can pitch into any of the four rooms.</p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="num">12</div><div class="label">Issues published</div></div>
+      <div class="stat reveal"><div class="num">220+</div><div class="label">Contributors featured</div></div>
+      <div class="stat reveal"><div class="num">4</div><div class="label">Sections, every issue</div></div>
+      <div class="stat reveal"><div class="num">2019</div><div class="label">Founded in Nairobi</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">MVIRINGO</div>
+        <p>A home for African voices. Art, education, freedom and community participation — published from Nairobi since 2019.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Sections</h5>
+        <a href="#sections">Hewani</a>
+        <a href="#sections">Sauti Nawiri</a>
+        <a href="#sections">Maua Ni Tunda</a>
+        <a href="#sections">Darasani</a>
+      </div>
+      <div class="footer-col">
+        <h5>Magazine</h5>
+        <a href="#issue">Latest issue</a>
+        <a href="#subscribe">Subscribe</a>
+        <a href="#community">Contribute</a>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter / X</a>
+        <a href="#">hello@mviringomag.co.ke</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MVIRINGO MAGAZINE. NAIROBI, KENYA.</span>
+      <span>DEMO SITE — BUILT FOR PREVIEW</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div id="modal-form-state">
+      <span class="plan-tag" id="modal-plan-tag">Free plan</span>
+      <h3>Subscribe to Mviringo</h3>
+      <p class="modal-sub" id="modal-plan-desc">Get the next issue, plus full access to Hewani articles, the moment it lands.</p>
+      <form id="sub-form" onsubmit="submitSub(event)">
+        <div class="field">
+          <label for="sub-name">Full name</label>
+          <input type="text" id="sub-name" required placeholder="Wanjiru Kamau">
+        </div>
+        <div class="field">
+          <label for="sub-email">Email address</label>
+          <input type="email" id="sub-email" required placeholder="you@example.com">
+        </div>
+        <div class="modal-error" id="modal-error">Please enter a valid name and email.</div>
+        <button type="submit" class="modal-submit" id="modal-submit-btn">Confirm subscription</button>
+        <p class="modal-note">This is a live demo — your subscription is saved to this browser's demo storage, not a mailing service.</p>
+      </form>
+    </div>
+    <div class="modal-success" id="modal-success-state" style="display:none;">
+      <div class="check">✓</div>
+      <h3 id="success-name">Welcome to the circle.</h3>
+      <p class="modal-sub" id="success-sub">You're subscribed to the Free plan. Keep an eye on your inbox for Issue No. 13.</p>
+      <button class="modal-submit" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Seal rotation
+  let rotation = 0;
+  const rotor = document.getElementById('seal-rotor');
+  const sealSvg = document.getElementById('seal-svg');
+  sealSvg.addEventListener('click', () => {
+    rotation += 90;
+    rotor.style.transform = `rotate(${rotation}deg)`;
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Modal logic
+  let currentPlan = 'Free';
+  const planInfo = {
+    'Free': { tag: 'Free plan · KSh 0', desc: "Get the next issue, plus full access to Hewani articles, the moment it lands.", success: "You're subscribed to the Free plan. Keep an eye on your inbox for Issue No. 13." },
+    'Member': { tag: 'Member plan · KSh 500/mo', desc: "Full access to all four sections, downloadable issues, and early access 48 hours before everyone else.", success: "You're a Mviringo Member. Issue No. 13 lands in your inbox 48 hours early." },
+    'Patron': { tag: 'Patron plan · KSh 1,500/mo', desc: "Everything in Member, plus your name in print and a seat at our quarterly editorial call.", success: "You're a Mviringo Patron. Look out for an email about your quarterly call." }
+  };
+
+  function openModal(plan){
+    currentPlan = plan;
+    document.getElementById('modal-plan-tag').textContent = planInfo[plan].tag;
+    document.getElementById('modal-plan-desc').textContent = planInfo[plan].desc;
+    document.getElementById('modal-form-state').style.display = 'block';
+    document.getElementById('modal-success-state').style.display = 'none';
+    document.getElementById('modal-error').style.display = 'none';
+    document.getElementById('sub-form').reset();
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+  function closeModal(){
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+  document.getElementById('modal-overlay').addEventListener('click', (e) => {
+    if(e.target.id === 'modal-overlay') closeModal();
+  });
+
+  async function submitSub(e){
+    e.preventDefault();
+    const name = document.getElementById('sub-name').value.trim();
+    const email = document.getElementById('sub-email').value.trim();
+    const errorEl = document.getElementById('modal-error');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!name || !emailRe.test(email)){
+      errorEl.style.display = 'block';
+      return;
+    }
+    errorEl.style.display = 'none';
+
+    const btn = document.getElementById('modal-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    try {
+      const record = { name, email, plan: currentPlan, subscribedAt: new Date().toISOString() };
+      const key = 'subscriber:' + email.toLowerCase();
+      if (window.storage && window.storage.set) {
+        await window.storage.set(key, JSON.stringify(record), true);
+      }
+    } catch (err) {
+      console.error('Storage error (continuing anyway for demo):', err);
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Confirm subscription';
+
+    document.getElementById('success-name').textContent = `Welcome to the circle, ${name.split(' ')[0]}.`;
+    document.getElementById('success-sub').textContent = planInfo[currentPlan].success;
+    document.getElementById('modal-form-state').style.display = 'none';
+    document.getElementById('modal-success-state').style.display = 'block';
+  }
+
+  // Close modal on Escape
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
